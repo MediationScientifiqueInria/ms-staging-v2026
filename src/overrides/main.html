@@ -6,6 +6,7 @@
 {% set current_actualites_evenements_url = current_actualites_evenements_url | default(site_extra.current_actualites_evenements_url, true) | default("contenus/actualites/evenements/", true) %}
 {% set all_partners = all_partners | default(site_extra.all_partners, true) | default([], true) %}
 {% set home_partners = home_partners | default(site_extra.home_partners, true) | default([], true) %}
+{% set partner_groups = partner_groups | default(site_extra.partner_groups, true) | default([], true) %}
 {% set featured_actualites = featured_actualites | default(site_extra.featured_actualites, true) | default([], true) %}
 {% set home_featured_items = home_featured_items | default(site_extra.home_featured_items, true) | default([], true) %}
 {% set actualites_feed_pages = actualites_feed_pages | default(site_extra.actualites_feed_pages, true) | default([], true) %}

@@ -37,6 +37,20 @@ collections:
                 required: false
                 hint: "Logo du partenaire. Si vide, le nom s'affichera en texte."
 
+              - label: Catégorie
+                name: categorie
+                widget: select
+                options:
+                  - label: Lieux de diffusion de la culture scientifique (CCSTI)
+                    value: lieux-csti
+                  - label: Associations & Éducation populaire
+                    value: associations-education-populaire
+                  - label: Fondations & Sociétés savantes
+                    value: fondations-societes-savantes
+                  - label: Collaborations YouTube
+                    value: collaborations-youtube
+                default: associations-education-populaire
+
               - label: Mettre en avant
                 name: afficher_accueil
                 widget: boolean
