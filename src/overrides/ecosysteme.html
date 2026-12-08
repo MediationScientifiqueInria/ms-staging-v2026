@@ -1,39 +1,12 @@
 {% extends "main.html" %}
 
 {% block container %}
-<div class="md-content ressources-content" data-md-component="content">
-  <div class="md-content__inner ressources-content__inner">
+<div class="md-content ressources-content ecosysteme-content" data-md-component="content">
+  <div class="md-content__inner ressources-content__inner ecosysteme-content__inner">
     <div class="section-page md-typeset">
-      <section id="reseau" class="section-page__section">
-        <div class="section-heading">
-          <div class="section-title-wrap">
-            <h1>Réseau</h1>
-            <span class="section-gradient-bar" aria-hidden="true"></span>
-          </div>
-        </div>
-      </section>
-
-      <section id="ecosysteme" class="section-page__section">
-        <div class="section-heading">
-          <div class="section-title-wrap">
-            <h2>Écosystème</h2>
-            <span class="section-gradient-bar section-gradient-bar--small" aria-hidden="true"></span>
-          </div>
-        </div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere, augue non facilisis viverra, nibh lectus tempor erat, vitae suscipit neque sapien vitae arcu.</p>
-        <p>Suspendisse potenti. Donec at arcu nec lorem pretium luctus. Curabitur non sem vitae urna tristique posuere.</p>
-      </section>
-
-      <section id="diffusion" class="section-page__section">
-        <div class="section-heading">
-          <div class="section-title-wrap">
-            <h2>Diffusion</h2>
-            <span class="section-gradient-bar section-gradient-bar--small" aria-hidden="true"></span>
-          </div>
-        </div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere, augue non facilisis viverra, nibh lectus tempor erat, vitae suscipit neque sapien vitae arcu.</p>
-        <p>Suspendisse potenti. Donec at arcu nec lorem pretium luctus. Curabitur non sem vitae urna tristique posuere.</p>
-      </section>
+      <div class="section-page--markdown">
+        {{ page.content }}
+      </div>
 
       <section id="partenaires" class="section-page__section">
         <div class="section-heading">
@@ -43,13 +16,22 @@
           </div>
         </div>
 
-        <div class="partners-grid">
-          {% for partner in all_partners %}
-            {% include "partials/partner-card.html" %}
-          {% else %}
-            <p class="actualites-empty md-typeset">Aucun partenaire renseigné pour le moment.</p>
-          {% endfor %}
-        </div>
+        {% if partner_groups %}
+          <div class="partners-groups">
+            {% for group in partner_groups %}
+              <section class="partners-group" aria-labelledby="partners-group-{{ group.key }}">
+                <h3 id="partners-group-{{ group.key }}" class="partners-group__title">{{ group.label }}</h3>
+                <div class="partners-grid" data-reveal="right">
+                  {% for partner in group["items"] %}
+                    {% include "partials/partner-card.html" %}
+                  {% endfor %}
+                </div>
+              </section>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="actualites-empty md-typeset">Aucun partenaire renseigné pour le moment.</p>
+        {% endif %}
       </section>
     </div>
   </div>
