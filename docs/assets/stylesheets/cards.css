@@ -207,28 +207,6 @@
   outline-offset: 0;
 }
 
-.newsletter-cta__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2rem;
-  border: 1px solid #e30613;
-  border-radius: 4px;
-  padding: 0.3rem 0.75rem;
-  background: #e30613;
-  color: #ffffff;
-  font-size: 0.74rem;
-  font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.newsletter-cta__button:hover,
-.newsletter-cta__button:focus-visible {
-  background: #ffffff;
-  color: #e30613;
-}
-
 @media screen and (max-width: 60rem) {
   .site-footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));

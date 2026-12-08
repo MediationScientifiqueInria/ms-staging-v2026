@@ -146,19 +146,43 @@ html {
 
 /*Carte trombinoscope*/
 
-.md-button {
-  border: 0.1rem solid;
-  border-radius: 15px;
-  color: var(--md-accent-fg-color);
+.site-button,
+.md-typeset .site-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  box-sizing: border-box;
+  border: 1px solid #e30613;
+  border-radius: 4px;
+  padding: 0.5rem 0.8rem 0.4rem;
+  background: #e30613;
+  color: #ffffff;
   cursor: pointer;
-  display: inline-block;
-  font-weight: 700;
-  padding: 0.625em 2em;
-  margin: 0 0 30px 0;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
   transition:
-    color 125ms,
-    background-color 125ms,
-    border-color 125ms;
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.site-button:hover,
+.site-button:focus-visible,
+.md-typeset .site-button:hover,
+.md-typeset .site-button:focus-visible {
+  background: #ffffff;
+  color: #e30613;
+}
+
+.site-button:focus-visible,
+.md-typeset .site-button:focus-visible {
+  outline: 2px solid #e30613;
+  outline-offset: 2px;
 }
 
 .md-flex {
@@ -524,46 +548,6 @@ html {
   .section-page--markdown h2::after {
     width: min(calc(100% + 2rem), calc(100vw - 3rem));
   }
-}
-
-.section-heading a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  min-height: 2rem;
-  border: 1px solid #e30613;
-  border-radius: 4px;
-  padding: 0.3rem 0.75rem;
-  background: #ffffff;
-  color: #e30613;
-  font-size: 0.74rem;
-  font-weight: 800;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background 160ms ease,
-    color 160ms ease;
-}
-
-.section-heading a::after,
-.home-featured__aside-link::after {
-  content: "→";
-  display: inline-flex;
-  align-items: center;
-  height: 1em;
-  font-weight: 800;
-  line-height: 1;
-  transform: translateY(-0.04em);
-}
-
-.section-heading a:hover,
-.section-heading a:focus-visible,
-.md-typeset .section-heading a:hover,
-.md-typeset .section-heading a:focus-visible {
-  background: #e30613;
-  color: #ffffff;
 }
 
 .site-header-nav ul,
