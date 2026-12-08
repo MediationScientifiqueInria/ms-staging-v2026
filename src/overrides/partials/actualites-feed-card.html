@@ -48,9 +48,8 @@
     </dl>
 
     <footer class="content-card__footer">
-      <a class="content-card__action" href="{{ item.url | url }}">
-        {% if item.content_type == "evenements" %}Consulter{% else %}Lire{% endif %}
-        <span aria-hidden="true">↗</span>
+      <a class="site-button content-card__action" href="{{ item.url | url }}">
+        Consulter
       </a>
     </footer>
   </div>

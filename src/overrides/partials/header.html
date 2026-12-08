@@ -1,8 +1,8 @@
 {#- Custom header based on the Material for MkDocs header partial. -#} {% set class = "md-header" %} {% if
 "navigation.tabs.sticky" in features %} {% set class = class ~ " md-header--shadow md-header--lifted" %} {% elif
 "navigation.tabs" not in features %} {% set class = class ~ " md-header--shadow" %} {% endif %} {% set current_url
-= page.url | d("", true) %} {% set is_homepage = page.is_homepage | d(false, true) %} {% if is_homepage %} {% set class = class ~ " site-header--home
-site-header--transparent" %} {% endif %}
+= page.url | d("", true) %} {% set is_homepage = page.is_homepage | d(false, true) %} {% if is_homepage %} {% set
+class = class ~ " site-header--home site-header--transparent" %} {% endif %}
 <header class="{{ class }}" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <a
@@ -47,9 +47,33 @@ site-header--transparent" %} {% endif %}
         </a>
         <div class="site-header-nav__panel" aria-label="Nous connaître">
           <div class="site-header-nav__panel-inner">
-            <a class="site-header-nav__panel-link" href="{{ 'nous-connaitre/#nos-missions' | url }}"><span class="site-header-nav__label">Nos missions</span></a>
-            <a class="site-header-nav__panel-link" href="{{ 'nous-connaitre/#nos-actions' | url }}"><span class="site-header-nav__label">Nos actions</span></a>
-            <a class="site-header-nav__panel-link" href="{{ 'nous-connaitre/#inria-pres-de-chez-vous' | url }}"><span class="site-header-nav__label">Un réseau présent sur tout le territoire</span></a>
+            <a class="site-header-nav__panel-link" href="{{ 'nous-connaitre/#notre-role' | url }}"
+              ><span class="site-header-nav__label">Notre rôle</span></a
+            >
+            <a class="site-header-nav__panel-link" href="{{ 'nous-connaitre/#organisation' | url }}"
+              ><span class="site-header-nav__label">Organisation</span></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="site-header-nav__item">
+        <a
+          class="site-header-nav__link{% if current_url[:10] == 'ecosysteme' or current_url[:11] == 'partenaires' %} is-active{% endif %}"
+          href="{{ 'ecosysteme/' | url }}"
+        >
+          <span class="site-header-nav__label">Réseau</span>
+        </a>
+        <div class="site-header-nav__panel" aria-label="Réseau">
+          <div class="site-header-nav__panel-inner">
+            <a class="site-header-nav__panel-link" href="{{ 'ecosysteme/#ecosysteme' | url }}"
+              ><span class="site-header-nav__label">Écosystème</span></a
+            >
+            <a class="site-header-nav__panel-link" href="{{ 'ecosysteme/#diffusion' | url }}"
+              ><span class="site-header-nav__label">Diffusion</span></a
+            >
+            <a class="site-header-nav__panel-link" href="{{ 'ecosysteme/#partenaires' | url }}"
+              ><span class="site-header-nav__label">Partenaires</span></a
+            >
           </div>
         </div>
       </div>
@@ -74,21 +98,6 @@ site-header--transparent" %} {% endif %}
       >
         <span class="site-header-nav__label">Ressources</span>
       </a>
-      <div class="site-header-nav__item">
-        <a
-          class="site-header-nav__link{% if current_url[:10] == 'ecosysteme' or current_url[:11] == 'partenaires' %} is-active{% endif %}"
-          href="{{ 'ecosysteme/' | url }}"
-        >
-          <span class="site-header-nav__label">Réseau</span>
-        </a>
-        <div class="site-header-nav__panel" aria-label="Réseau">
-          <div class="site-header-nav__panel-inner">
-            <a class="site-header-nav__panel-link" href="{{ 'ecosysteme/#ecosysteme' | url }}"><span class="site-header-nav__label">Écosystème</span></a>
-            <a class="site-header-nav__panel-link" href="{{ 'ecosysteme/#diffusion' | url }}"><span class="site-header-nav__label">Diffusion</span></a>
-            <a class="site-header-nav__panel-link" href="{{ 'ecosysteme/#partenaires' | url }}"><span class="site-header-nav__label">Partenaires</span></a>
-          </div>
-        </div>
-      </div>
       <a
         class="site-header-nav__link{% if current_url[:7] == 'contact' %} is-active{% endif %}"
         href="{{ 'contact/' | url }}"
@@ -100,7 +109,8 @@ site-header--transparent" %} {% endif %}
     {% if config.theme.palette %} {% if not config.theme.palette is mapping %} {% include "partials/palette.html"
     %} {% endif %} {% endif %} {% if not config.theme.palette is mapping %} {% include
     "partials/javascripts/palette.html" %} {% endif %} {% if config.extra.alternate %} {% include
-    "partials/alternate.html" %} {% endif %} {% if "search" in config.plugins or "material/search" in config.plugins %}
+    "partials/alternate.html" %} {% endif %} {% if "search" in config.plugins or "material/search" in
+    config.plugins %}
     <label class="md-header__button md-icon" for="__search">
       {% set icon = config.theme.icon.search or "material/magnify" %} {% include ".icons/" ~ icon ~ ".svg" %}
     </label>
