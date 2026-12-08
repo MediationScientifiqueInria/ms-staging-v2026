@@ -1,46 +1,158 @@
 partenaires:
+  # Lieux de diffusion de la culture scientifique (CCSTI)
   - nom: Universcience
+    categorie: lieux-csti
     logo: assets/images/logos/universcience.svg
     afficher_accueil: true
-    url: https://www.universcience.fr/fr/accueil/
-  - nom: AMCSTI
-    logo: assets/images/logos/logo-amcsti-1.png
-    afficher_accueil: true
     url: ''
-  - nom: EsTV
-    logo: assets/images/logos/estv.jpg
-    afficher_accueil: true
-    url: ''
-  - nom: France Universités
-    logo: assets/images/logos/france_universites_logo-1.avif
-    afficher_accueil: true
-    url: ''
-  - nom: MEV
+  - nom: Cap Sciences
+    categorie: lieux-csti
     logo: ''
     afficher_accueil: false
     url: ''
-  - nom: Swh
+  - nom: Maison des Mathématiques et de l’Informatique – MMI
+    categorie: lieux-csti
+    logo: ''
     afficher_accueil: false
     url: ''
-  - nom: France IOI
+  - nom: Maison de l’Intelligence Artificielle – MIA
+    categorie: lieux-csti
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Terra Numerica
+    categorie: lieux-csti
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Quai des Savoirs
+    categorie: lieux-csti
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: La Casemate
+    categorie: lieux-csti
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Forum des sciences de Lille
+    categorie: lieux-csti
+    logo: ''
+    afficher_accueil: false
+    url: ''
+
+  # Associations & Éducation populaire
+  - nom: Animath
+    categorie: associations-education-populaire
+    logo: assets/images/logos/animath.webp
+    afficher_accueil: true
+    url: ''
+  - nom: L’Arbre des Connaissances
+    categorie: associations-education-populaire
+    logo: assets/images/logos/logo-ADC.png
+    afficher_accueil: true
+    url: ''
+  - nom: Class’Code
+    categorie: associations-education-populaire
+    logo: assets/images/logos/logo-footer.svg
+    afficher_accueil: true
+    url: ''
+  - nom: France-IOI
+    categorie: associations-education-populaire
     logo: assets/images/logos/Logo-IoI.png
     afficher_accueil: true
     url: ''
-  - nom: Animath
-    logo: assets/images/logos/animath.webp
+  - nom: Les P’tits Débrouillards
+    categorie: associations-education-populaire
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: MATh.en.JEANS
+    categorie: associations-education-populaire
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Savanturiers – École de la recherche (AFPER)
+    categorie: associations-education-populaire
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: AMCSTI
+    categorie: associations-education-populaire
+    logo: assets/images/logos/logo-amcsti-1.png
     afficher_accueil: true
+    url: ''
+  - nom: France Universités
+    categorie: associations-education-populaire
+    logo: assets/images/logos/france_universites_logo-1.avif
+    afficher_accueil: true
+    url: ''
   - nom: Réseau Canopé
+    categorie: associations-education-populaire
     logo: assets/images/logos/Logo-Reseau-Canope.png
     afficher_accueil: true
+    url: ''
   - nom: Talents du numérique
+    categorie: associations-education-populaire
     logo: assets/images/logos/talent-du-num.png
     afficher_accueil: true
+    url: ''
   - nom: Les Trophées NSI
+    categorie: associations-education-populaire
     logo: assets/images/logos/logo-NSI.png
     afficher_accueil: true
-  - nom: Class code
-    logo: assets/images/logos/logo-footer.svg
+    url: ''
+  - nom: MEV
+    categorie: associations-education-populaire
+    logo: ''
+    afficher_accueil: false
+    url: ''
+
+  # Fondations & Sociétés savantes
+  - nom: Fondation Blaise Pascal
+    categorie: fondations-societes-savantes
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Fondation La main à la pâte
+    categorie: fondations-societes-savantes
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Société Informatique de France (SIF)
+    categorie: fondations-societes-savantes
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: UNIT
+    categorie: fondations-societes-savantes
+    logo: ''
+    afficher_accueil: false
+    url: ''
+
+  # Collaborations YouTube
+  - nom: Software Heritage
+    categorie: collaborations-youtube
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Exaltia
+    categorie: collaborations-youtube
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Big Bang Science
+    categorie: collaborations-youtube
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: Ministère de l’Enseignement supérieur, de la Recherche et de l’Espace
+    categorie: collaborations-youtube
+    logo: ''
+    afficher_accueil: false
+    url: ''
+  - nom: EsTV
+    categorie: collaborations-youtube
+    logo: assets/images/logos/estv.jpg
     afficher_accueil: true
-  - nom: Arbre de connaissances
-    logo: assets/images/logos/logo-ADC.png
-    afficher_accueil: true
+    url: ''

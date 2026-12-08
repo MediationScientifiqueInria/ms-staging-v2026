@@ -1,0 +1,34 @@
+{% if partners_carousel_items %}
+  <div
+    class="home-partners__carousel"
+    data-partners-carousel
+    data-reveal="right"
+    tabindex="0"
+    aria-label="Carrousel des partenaires : utilisez les flèches ou faites glisser pour le parcourir"
+  >
+    <div class="home-partners__track" data-partners-track>
+      {% for partner in partners_carousel_items %}
+        <article class="partner-card home-partners__card">
+          {% if partner.url %}<a class="partner-card__link" href="{{ partner.url }}" target="_blank" rel="noopener">{% endif %}
+            {% if partner.image %}
+              <img src="{{ partner.image | url }}" alt="{{ partner.name }}">
+            {% else %}
+              <span>{{ partner.name }}</span>
+            {% endif %}
+          {% if partner.url %}</a>{% endif %}
+        </article>
+      {% endfor %}
+      {% for partner in partners_carousel_items %}
+        <article class="partner-card home-partners__card" aria-hidden="true">
+          {% if partner.image %}
+            <img src="{{ partner.image | url }}" alt="">
+          {% else %}
+            <span>{{ partner.name }}</span>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+{% else %}
+  <p class="actualites-empty md-typeset">Aucun partenaire renseigné pour le moment.</p>
+{% endif %}

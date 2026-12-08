@@ -189,30 +189,8 @@
         <a class="site-button" href="{{ 'ecosysteme/#partenaires' | url }}">Consultez nos partenaires</a>
       </div>
 
-      <div class="home-partners__carousel" data-partners-carousel data-reveal="right" tabindex="0" aria-label="Carrousel des partenaires : utilisez les flèches ou faites glisser pour le parcourir">
-        <div class="home-partners__track" data-partners-track>
-          {% for partner in home_partners %}
-            <article class="partner-card home-partners__card">
-              {% if partner.url %}<a class="partner-card__link" href="{{ partner.url }}" target="_blank" rel="noopener">{% endif %}
-                {% if partner.image %}
-                  <img src="{{ partner.image | url }}" alt="{{ partner.name }}">
-                {% else %}
-                  <span>{{ partner.name }}</span>
-                {% endif %}
-              {% if partner.url %}</a>{% endif %}
-            </article>
-          {% endfor %}
-          {% for partner in home_partners %}
-            <article class="partner-card home-partners__card" aria-hidden="true">
-              {% if partner.image %}
-                <img src="{{ partner.image | url }}" alt="">
-              {% else %}
-                <span>{{ partner.name }}</span>
-              {% endif %}
-            </article>
-          {% endfor %}
-        </div>
-      </div>
+      {% set partners_carousel_items = home_partners %}
+      {% include "partials/partners-carousel.html" %}
     </div>
   </div>
 </section>

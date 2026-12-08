@@ -319,13 +319,27 @@ def build(strict: bool) -> int:
 
 def _snapshot() -> tuple[tuple[str, int, int], ...]:
     roots = [ROOT / "docs", ROOT / "src" / "overrides", ROOT / "data", ROOT / "scripts" / "build"]
-    files = [ROOT / "mkdocs.yml"]
+    files = [ROOT / "mkdocs.yml", ROOT / "scripts" / "zensical.py"]
     for directory in roots:
         files.extend(path for path in directory.rglob("*") if path.is_file())
     return tuple(
         (path.relative_to(ROOT).as_posix(), path.stat().st_mtime_ns, path.stat().st_size)
         for path in sorted(files)
     )
+
+
+def _build_code_changed(
+    previous: tuple[tuple[str, int, int], ...],
+    current: tuple[tuple[str, int, int], ...],
+) -> bool:
+    def build_files(snapshot: tuple[tuple[str, int, int], ...]) -> tuple[tuple[str, int, int], ...]:
+        return tuple(
+            item
+            for item in snapshot
+            if item[0] == "scripts/zensical.py" or item[0].startswith("scripts/build/")
+        )
+
+    return build_files(previous) != build_files(current)
 
 
 def serve(address: str, open_browser: bool) -> int:
@@ -342,9 +356,13 @@ def serve(address: str, open_browser: bool) -> int:
             time.sleep(1)
             current = _snapshot()
             if current != previous:
+                restart_wrapper = _build_code_changed(previous, current)
                 previous = current
-                process.send_signal(signal.SIGINT)
-                process.wait(timeout=10)
+                if process.poll() is None:
+                    process.send_signal(signal.SIGINT)
+                    process.wait(timeout=10)
+                if restart_wrapper:
+                    os.execv(sys.executable, [sys.executable, *sys.argv])
                 process = None
             elif process.poll() is not None:
                 return process.returncode

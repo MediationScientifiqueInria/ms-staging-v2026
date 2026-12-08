@@ -40,17 +40,18 @@ class = class ~ " site-header--home site-header--transparent" %} {% endif %}
       </a>
       <div class="site-header-nav__item">
         <a
-          class="site-header-nav__link{% if current_url[:14] == 'nous-connaitre' or current_url[:4] == 'docs' %} is-active{% endif %}"
-          href="{{ 'nous-connaitre/' | url }}"
+          class="site-header-nav__link{% if current_url[:14] == 'a-propos' or current_url[:4] == 'docs' %} is-active{% endif %}"
+          href="{{ 'a-propos/' | url }}"
         >
-          <span class="site-header-nav__label">Nous connaître</span>
+          <span class="site-header-nav__label">À propos
+          </span>
         </a>
-        <div class="site-header-nav__panel" aria-label="Nous connaître">
+        <div class="site-header-nav__panel" aria-label="À propos">
           <div class="site-header-nav__panel-inner">
-            <a class="site-header-nav__panel-link" href="{{ 'nous-connaitre/#notre-role' | url }}"
+            <a class="site-header-nav__panel-link" href="{{ 'a-propos/#notre-role' | url }}"
               ><span class="site-header-nav__label">Notre rôle</span></a
             >
-            <a class="site-header-nav__panel-link" href="{{ 'nous-connaitre/#organisation' | url }}"
+            <a class="site-header-nav__panel-link" href="{{ 'a-propos/#organisation' | url }}"
               ><span class="site-header-nav__label">Organisation</span></a
             >
           </div>
@@ -61,9 +62,9 @@ class = class ~ " site-header--home site-header--transparent" %} {% endif %}
           class="site-header-nav__link{% if current_url[:10] == 'ecosysteme' or current_url[:11] == 'partenaires' %} is-active{% endif %}"
           href="{{ 'ecosysteme/' | url }}"
         >
-          <span class="site-header-nav__label">Réseau</span>
+          <span class="site-header-nav__label">Écosystème</span>
         </a>
-        <div class="site-header-nav__panel" aria-label="Réseau">
+        <div class="site-header-nav__panel" aria-label="Écosystème">
           <div class="site-header-nav__panel-inner">
             <a class="site-header-nav__panel-link" href="{{ 'ecosysteme/#ecosysteme' | url }}"
               ><span class="site-header-nav__label">Écosystème</span></a
@@ -79,12 +80,12 @@ class = class ~ " site-header--home site-header--transparent" %} {% endif %}
       </div>
       <div class="site-header-nav__item">
         <a
-          class="site-header-nav__link{% if current_url[:19] == 'contenus/actualites' or current_url[:19] == 'contenus/evenements' %} is-active{% endif %}"
+          class="site-header-nav__link{% if current_url[:19] == 'contenus/actus' or current_url[:19] == 'contenus/evenements' %} is-active{% endif %}"
           href="{{ 'contenus/actualites/' | url }}"
         >
-          <span class="site-header-nav__label">Actualités</span>
+          <span class="site-header-nav__label">Actus</span>
         </a>
-        <div class="site-header-nav__panel" aria-label="Actualités">
+        <div class="site-header-nav__panel" aria-label="Actus">
           <div class="site-header-nav__panel-inner">
             <a class="site-header-nav__panel-link" href="{{ current_actualites_evenements_url | url }}"
               ><span class="site-header-nav__label">Évènements</span></a
