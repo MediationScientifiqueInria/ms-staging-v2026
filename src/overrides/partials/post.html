@@ -96,9 +96,8 @@
       {% if post.config.draft %}
         <span class="md-draft">{{ lang.t("blog.draft") }}</span>
       {% endif %}
-      <a class="content-card__action" href="{{ post.url | url }}">
-        Lire
-        <span aria-hidden="true">↗</span>
+      <a class="site-button content-card__action" href="{{ post.url | url }}">
+        Consulter
       </a>
     </footer>
   </div>

@@ -76,9 +76,8 @@
                     {% if main_post.auteur %}
                       <span>{{ main_post.auteur }}</span>
                     {% endif %}
-                    <a class="home-featured__action" href="{{ main_post.url | url }}">
-                      {% if main_post.content_type == "actualites" %}Lire{% else %}Consulter{% endif %}
-                      <span aria-hidden="true">↗</span>
+                    <a class="site-button home-featured__action" href="{{ main_post.url | url }}">
+                      Consulter
                     </a>
                   </footer>
                 </div>
@@ -138,7 +137,7 @@
                 </article>
               {% endfor %}
             </div>
-            <a class="home-featured__aside-link" href="{{ 'contenus/actualites/' | url }}">Voir toutes les actualités</a>
+            <a class="site-button home-featured__aside-link" href="{{ 'contenus/actualites/' | url }}">Voir toutes les actualités</a>
           </aside>
         {% endif %}
       </div>
@@ -157,7 +156,7 @@
           <h2 id="home-resources-title">Explorez nos ressources</h2>
           <span class="section-gradient-bar" aria-hidden="true"></span>
         </div>
-        <a href="{{ 'contenus/ressources/' | url }}">Voir toutes les ressources</a>
+        <a class="site-button" href="{{ 'contenus/ressources/' | url }}">Voir toutes les ressources</a>
       </div>
 
       <div class="home-carousel" aria-label="Ressources mises en avant" data-carousel data-reveal="right">
@@ -187,7 +186,7 @@
           <h2 id="home-partners-title">Nos partenaires</h2>
           <span class="section-gradient-bar" aria-hidden="true"></span>
         </div>
-        <a href="{{ 'ecosysteme/#partenaires' | url }}">Consultez nos partenaires</a>
+        <a class="site-button" href="{{ 'ecosysteme/#partenaires' | url }}">Consultez nos partenaires</a>
       </div>
 
       <div class="home-partners__carousel" data-partners-carousel data-reveal="right" tabindex="0" aria-label="Carrousel des partenaires : utilisez les flèches ou faites glisser pour le parcourir">
