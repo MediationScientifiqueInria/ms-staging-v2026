@@ -40,4 +40,4 @@ hide:
 - **Événements à venir** : [Lien ou liste des prochains événements régionaux]
 - **Ressources du centre** : [Lien vers les kits, jeux ou contenus pédagogiques créés localement]
 
-[Retour à l’écosystème](../../ecosysteme.md#ecosysteme)
+[Retour aux territoires](../../ecosysteme.md#territoires)
