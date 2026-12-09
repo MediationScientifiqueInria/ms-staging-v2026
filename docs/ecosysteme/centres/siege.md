@@ -40,4 +40,4 @@ hide:
 - **Événements à venir** : [Lien ou liste des prochains événements nationaux]
 - **Ressources nationales** : [Lien vers les kits, jeux et contenus pédagogiques partagés]
 
-[Retour à l’écosystème](../../ecosysteme.md#ecosysteme)
+[Retour aux territoires](../../ecosysteme.md#territoires)
