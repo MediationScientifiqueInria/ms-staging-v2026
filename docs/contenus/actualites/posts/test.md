@@ -3,7 +3,7 @@ title: test
 cover_image: ''
 featured: true
 date: 2026-12-15
-langue: fr
+langue: en
 auteur: Inria - Médiation Scientifique
 auteur_autre: auteur
 contact: contact
