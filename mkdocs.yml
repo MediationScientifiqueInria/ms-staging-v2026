@@ -38,6 +38,7 @@ extra_css:
   - assets/stylesheets/ressources.css?v=20260715-3
   - assets/stylesheets/events.css?v=20260715-1
   - assets/stylesheets/home.css?v=20260715-1
+  - assets/stylesheets/ecosysteme.css?v=20261215-5
 extra_javascript:
   - assets/javascripts/analytics/matomo.js
   - assets/javascripts/header-scroll.js
@@ -49,6 +50,7 @@ extra_javascript:
   - assets/javascripts/search-results.js
   - assets/javascripts/resource-filters.js?v=20260715-4
   - assets/javascripts/content-share.js?v=20260806-1
+  - assets/javascripts/ecosysteme-map.js?v=20261215-11
 
 nav:
   - Accueil: index.md
