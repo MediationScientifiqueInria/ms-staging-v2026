@@ -540,13 +540,53 @@ collections:
 
       - label: Thématiques scientifiques
         name: thematiques
-        widget: list
+        widget: select
+        multiple: true
         required: false
+        options:
+          - Architectures, systèmes et réseaux
+          - Sciences du logiciel
+          - Données et connaissances
+          - Sécurité et confidentialité
+          - Interaction, multimédia et robotique
+          - Modélisation, simulation et contrôle
+          - Informatique théorique
+          - Mathématiques pour l'informatique
+          - Intelligence artificielle
+          - Sciences du vivant
+          - Santé numérique
+          - Environnement et planète
+          - Energie
+          - Industries du futur
+          - Informatique et télécommunications
+          - Transport et logistique
+          - Villes et territoires intelligents
+          - Société & connaissance
+        hint: "Sélectionner une ou plusieurs thématiques scientifiques"
 
-      - label: Domaines grand public
+      - label: Thèmes grand public
         name: domaines
-        widget: list
+        widget: select
+        multiple: true
         required: false
+        options:
+          - Environnement et climat
+          - Environnement & Planète
+          - Algorithmes
+          - Architecture & Systèmes
+          - Modélisation & Simulation
+          - Histoire du numérique
+          - Sécurité & Vie privée
+          - Médecine & Sciences du vivant
+          - Interaction Humain/Machine
+          - Intelligence artificielle
+          - Langages, programmation & logiciel
+          - Réseaux & Communication
+          - Traitement d’images & Son
+          - Robotique
+          - Culture & Société
+          - Données
+        hint: "Thèmes grand public issus de la classification Interstices"
 
       - label: Cibles
         name: cibles
