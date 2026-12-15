@@ -1,0 +1,321 @@
+.centres-explorer {
+  --centres-blue: #27348b;
+  --centres-red: #e30613;
+  display: grid;
+  grid-template-columns: minmax(20rem, 1.12fr) minmax(18rem, 0.88fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 1.5rem 0 3rem;
+  border-radius: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+
+}
+
+.section-page--markdown p[hidden]:has(> .location-link) {
+  display: none;
+}
+
+.centres-map {
+  position: relative;
+  align-self: start;
+  min-width: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.centres-map__france {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 596.41547 / 584.5448;
+  object-fit: contain;
+}
+
+.centres-map__country-shadow {
+  fill: #17205e;
+  filter: url(#centres-map-shadow);
+  opacity: 0.12;
+  transform: translateY(8px);
+}
+
+.centres-map__country,
+.centres-map__corsica {
+  fill: url(#centres-map-gradient);
+  stroke: rgba(39, 52, 139, 0.3);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.centres-map__river {
+  fill: none;
+  stroke: rgba(39, 52, 139, 0.12);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.centres-map__markers {
+  position: absolute;
+  inset: 0;
+}
+
+.centres-map__marker {
+  position: absolute;
+  z-index: 1;
+  top: var(--marker-y);
+  left: var(--marker-x);
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.centres-map__marker:hover,
+.centres-map__marker:focus-visible,
+.centres-map__marker.is-selected {
+  z-index: 5;
+}
+
+.centres-map__marker:focus-visible {
+  border-radius: 50%;
+  outline: 0.2rem solid rgba(39, 52, 139, 0.35);
+  outline-offset: 0.22rem;
+}
+
+.centres-map__pin {
+  position: absolute;
+  inset: 0.28rem;
+  border: 0.18rem solid #fff;
+  border-radius: 50%;
+  background: var(--centres-blue);
+  box-shadow: 0 0.18rem 0.55rem rgba(23, 32, 94, 0.32);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.centres-map__pin::after {
+  display: none;
+}
+
+.centres-map__marker:hover .centres-map__pin,
+.centres-map__marker:focus-visible .centres-map__pin {
+  transform: scale(1.15);
+}
+
+.centres-map__marker.is-selected .centres-map__pin {
+  background: var(--centres-red);
+  box-shadow: 0 0.25rem 0.75rem rgba(227, 6, 19, 0.35);
+  transform: scale(1.5);
+}
+
+.centres-map__label {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  width: max-content;
+  max-width: 9.5rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.62rem;
+  background: #17205e;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, 0.25rem);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.centres-map__marker:hover .centres-map__label,
+.centres-map__marker:focus-visible .centres-map__label,
+.centres-map__marker.is-selected .centres-map__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.centres-map__marker--lille .centres-map__label,
+.centres-map__marker--siege .centres-map__label {
+  bottom: auto;
+  top: calc(100% + 0.5rem);
+}
+
+.centres-explorer__panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.centre-detail {
+  position: relative;
+  min-height: 11.5rem;
+  padding: 1.1rem 1.2rem 1.2rem 1.35rem;
+  background: #f3f4fb;
+  overflow: hidden;
+}
+
+.centre-detail::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.3rem;
+  background: linear-gradient(180deg, #27348b 0%, #a60f79 55%, #e30613 100%);
+  content: "";
+}
+
+.centre-detail__eyebrow,
+.md-typeset .centre-detail__eyebrow {
+  margin: 0 0 0.25rem;
+  color: #5a6290;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.centre-detail__title,
+.md-typeset .centre-detail__title {
+  margin: 0;
+  color: #17205e;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.centre-detail__region,
+.md-typeset .centre-detail__region {
+  margin: 0.25rem 0 0.7rem;
+  color: #a60f79;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.centre-detail__description,
+.md-typeset .centre-detail__description {
+  margin: 0 0 1rem;
+  color: #353a56;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.centre-detail__link,
+.md-typeset .centre-detail__link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border-radius: 0.35rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--centres-blue);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.centre-detail__link:hover,
+.centre-detail__link:focus-visible,
+.md-typeset .centre-detail__link:hover,
+.md-typeset .centre-detail__link:focus-visible {
+  background: #17205e;
+  color: #fff;
+}
+
+.centre-detail__link:focus-visible {
+  outline: 0.2rem solid rgba(39, 52, 139, 0.28);
+  outline-offset: 0.18rem;
+}
+
+.centres-directory__title,
+.md-typeset .centres-directory__title {
+  margin: 1.15rem 0 0.55rem;
+  color: #353a56;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.centres-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.centres-directory__button {
+  display: flex;
+  width: 100%;
+  min-height: 3.5rem;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(39, 52, 139, 0.16);
+  padding: 0.48rem 0.65rem;
+  background: #fff;
+  color: #353a56;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.centres-directory__button:hover,
+.centres-directory__button:focus-visible {
+  border-color: rgba(39, 52, 139, 0.55);
+  background: #f7f8fd;
+}
+
+.centres-directory__button:focus-visible {
+  outline: 0.18rem solid rgba(39, 52, 139, 0.25);
+  outline-offset: 0.12rem;
+}
+
+.centres-directory__button.is-selected {
+  border-color: var(--centres-blue);
+  background: #f0f2ff;
+  box-shadow: inset 0.2rem 0 0 var(--centres-red);
+}
+
+.centres-directory__name {
+  color: #27348b;
+  font-size: 0.91rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.centres-directory__region {
+  margin-top: 0.12rem;
+  color: #626985;
+  font-size: 0.73rem;
+  line-height: 1.2;
+}
+
+@media screen and (max-width: 54rem) {
+  .centres-explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .centres-map {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+}
+
+@media screen and (max-width: 32rem) {
+  .centres-explorer {
+    margin-inline: -0.3rem;
+    padding: 0.7rem;
+  }
+
+  .centres-directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .centres-map__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .centres-map__pin,
+  .centres-map__label,
+  .centres-directory__button {
+    transition: none;
+  }
+}
