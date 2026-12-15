@@ -2,7 +2,7 @@
 title: test
 cover_image: ''
 image_fit: cover
-featured: false
+featured: true
 date: 2026-12-15
 date_sujet: ''
 langue: fr
