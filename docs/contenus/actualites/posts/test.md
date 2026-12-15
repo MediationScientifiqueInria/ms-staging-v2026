@@ -5,13 +5,17 @@ featured: true
 date: 2026-12-15
 langue: fr
 auteur: Inria - Médiation Scientifique
-auteur_autre: ''
-contact: ''
-referent_scientifique: ''
-thematiques: []
-domaines: []
-cibles: []
-territoire: []
+auteur_autre: auteur
+contact: contact
+referent_scientifique: referent
+thematiques:
+  - thematique
+domaines:
+  - domaine grand public
+cibles:
+  - Grand public
+territoire:
+  - centre
 ---
 
-test
+contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu contenu
