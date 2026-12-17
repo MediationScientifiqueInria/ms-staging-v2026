@@ -1,7 +1,7 @@
 ---
 title: Archétypes · Femmes scientifiques
 cover_image: /assets/images/contenus/vignette-ep1-maeva.jpg
-image_fit: cover
+image_fit: contain
 featured: false
 date: 2026-12-17
 date_sujet: 2025-06-17
@@ -48,4 +48,4 @@ Qu’est-ce qui donne envie de faire de la recherche ? Et à quoi ressemble ce m
 
 Retrouvez les toutes sur [la playlist dédiée](https://youtube.com/playlist?list=PLWvGMqXvyJAM55zEe238G188QA3DynxDJ&si=SxQitgZbfKQOR6Rp).
 
-Série réalisée par Clémence Dellenbach pour le service Inria de médiation scientifique, dans le cadre du projet ANR MédiaNum.
+Série réalisée par Clémence Dellenbach pour le service Inria de médiation scientifique, dans le cadre du projet ANR MédiaNum.<figure><img src="/assets/images/contenus/vignette-ep1-maeva.jpg" alt="Photo de Maeva"><figcaption>©Inria</figcaption></figure>
