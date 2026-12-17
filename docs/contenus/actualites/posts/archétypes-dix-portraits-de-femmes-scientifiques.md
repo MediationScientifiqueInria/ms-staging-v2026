@@ -1,6 +1,6 @@
 ---
 title: Archétypes, dix portraits de femmes scientifiques
-cover_image: ''
+cover_image: /assets/images/Archetypes/Capture d’écran 2025-09-10 161559.png
 featured: true
 date: 2026-12-17
 langue: fr
@@ -29,4 +29,4 @@ territoire: []
 ---
 
 Quels noms vous viennent en tête quand vous pensez aux personnes qui ont marqué l’histoire des sciences ? 
-**D’Hypatie à Ada Lovelace**, la série **Archétypes** retrace en dix vidéos des parcours de femmes scientifiques et revient sur leurs contributions. De quoi étoffer la liste des noms qui nous viennent spontanément à l’esprit.<figure><img src="/assets/images/Inria-0338-075-HD.webp" alt="Pas de courage"><figcaption>©Inria</figcaption></figure>
+**D’Hypatie à Ada Lovelace**, la série **Archétypes** retrace en dix vidéos des parcours de femmes scientifiques et revient sur leurs contributions. De quoi étoffer la liste des noms qui nous viennent spontanément à l’esprit.<figure><img src="/assets/images/Archetypes/VIGNETTE%20ARCHETYPES.png" alt="Pas de courage"><figcaption>©Inria</figcaption></figure>
