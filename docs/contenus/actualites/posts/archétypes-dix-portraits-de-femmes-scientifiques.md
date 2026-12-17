@@ -1,6 +1,6 @@
 ---
 title: Archétypes, dix portraits de femmes scientifiques
-cover_image: https://picsum.photos/id/179/1920/1280.webp
+cover_image: /assets/images/Actus/Archetypes/Capture d'écran 2025-05-14 164805.png
 featured: true
 date: 2026-12-17
 langue: fr
