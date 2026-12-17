@@ -200,16 +200,11 @@
 
 .centre-detail__link,
 .md-typeset .centre-detail__link {
-  display: inline-flex;
   min-height: 2.5rem;
-  align-items: center;
-  border-radius: 0.35rem;
-  padding: 0.55rem 0.85rem;
+  border-color: var(--centres-blue);
   background: var(--centres-blue);
   color: #fff;
   font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
 }
 
 .centre-detail__link:hover,

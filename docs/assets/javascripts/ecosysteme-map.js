@@ -84,7 +84,7 @@
       '<h4 class="centre-detail__title"></h4>',
       '<p class="centre-detail__region"></p>',
       '<p class="centre-detail__description"></p>',
-      '<a class="centre-detail__link" href="#">Découvrir ce centre</a>'
+      '<a class="site-button centre-detail__link" href="#">Découvrir ce centre</a>'
     ].join("");
 
     var directoryTitle = document.createElement("p");
@@ -148,8 +148,9 @@
 
     mapPanel.appendChild(markers);
     sidePanel.appendChild(detail);
-    sidePanel.appendChild(directoryTitle);
-    sidePanel.appendChild(directory);
+    // Annuaire temporairement masqué, mais conservé pour pouvoir le réactiver.
+    // sidePanel.appendChild(directoryTitle);
+    // sidePanel.appendChild(directory);
     section.appendChild(mapPanel);
     section.appendChild(sidePanel);
 
