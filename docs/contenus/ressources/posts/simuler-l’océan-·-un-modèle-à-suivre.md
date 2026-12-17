@@ -1,6 +1,6 @@
 ---
 title: Simuler l’océan · Un modèle à suivre !
-cover_image: /assets/images/C3apture d'écran 2025-04-23 163237.png
+cover_image: /assets/images/Oceanetclimat/C3apture d'écran 2025-04-23 163237.png
 image_fit: cover
 featured: true
 date: 2026-12-17
