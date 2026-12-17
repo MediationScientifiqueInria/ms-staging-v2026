@@ -70,6 +70,7 @@ hooks:
   - scripts/build/content_dates.py
   - scripts/build/calendar_events.py
   - scripts/build/partners.py
+  - scripts/build/home_hero_images.py
   - scripts/build/section_collections.py
   - scripts/build/featured_actualites.py
   - scripts/build/search_metadata.py
