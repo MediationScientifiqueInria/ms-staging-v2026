@@ -28,4 +28,5 @@ cibles:
 territoire: []
 ---
 
-Quels noms vous viennent en tête quand vous pensez aux personnes qui ont marqué l’histoire des sciences ? D’Hypatie à Ada Lovelace, la série Archétypes retrace en onze vidéos des parcours de femmes scientifiques et revient sur leurs contributions. De quoi étoffer la liste des noms qui nous viennent spontanément à l’esprit.
+Quels noms vous viennent en tête quand vous pensez aux personnes qui ont marqué l’histoire des sciences ? 
+**D’Hypatie à Ada Lovelace**, la série **Archétypes** retrace en dix vidéos des parcours de femmes scientifiques et revient sur leurs contributions. De quoi étoffer la liste des noms qui nous viennent spontanément à l’esprit.
