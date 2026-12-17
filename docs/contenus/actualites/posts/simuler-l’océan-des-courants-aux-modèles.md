@@ -1,7 +1,7 @@
 ---
 title: Simuler l’océan, des courants aux modèles
 cover_image: /assets/images/Oceanetclimat/plancton.png
-image_fit: contain
+image_fit: cover
 featured: true
 date: 2026-12-17
 date_sujet: ''
