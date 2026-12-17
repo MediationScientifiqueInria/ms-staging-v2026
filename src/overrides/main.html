@@ -13,6 +13,7 @@
 {% set actualites_only_pages = actualites_only_pages | default(site_extra.actualites_only_pages, true) | default([], true) %}
 {% set featured_resources = featured_resources | default(site_extra.featured_resources, true) | default([], true) %}
 {% set all_resources = all_resources | default(site_extra.all_resources, true) | default([], true) %}
+{% set home_hero_images = home_hero_images | default(site_extra.home_hero_images, true) | default([], true) %}
 
 {% block extrahead %}
   {{ super() }}

@@ -35,6 +35,7 @@ if str(BUILD_MODULES) not in sys.path:
 import calendar_events  # noqa: E402
 import content_dates  # noqa: E402
 import featured_actualites  # noqa: E402
+import home_hero_images  # noqa: E402
 import optimize_images  # noqa: E402
 import partners  # noqa: E402
 import search_metadata  # noqa: E402
@@ -249,6 +250,7 @@ def _template_data(config: SimpleNamespace, post_slugs: dict[str, str]) -> dict[
     environment = SimpleNamespace(globals={})
     calendar_events.on_env(environment, config, [])
     partners.on_env(environment, config, [])
+    home_hero_images.on_env(environment, config, [])
     section_collections.on_env(environment, config, [])
     featured_actualites.on_env(environment, config, [])
     def update_urls(value: Any) -> None:
