@@ -40,7 +40,7 @@ tags:
   - Reportage
 support:
   - En ligne
-url_externe: https://www.youtube.com/playlist?list=PLWvGMqXvyJAM55zEe238G188QA3DynxDJ
+url_externe: https://youtube.com/playlist?list=PLWvGMqXvyJAM55zEe238G188QA3DynxDJ&si=SxQitgZbfKQOR6Rp
 source: https://www.youtube.com/@Inria-MediationScientifique
 ---
 
