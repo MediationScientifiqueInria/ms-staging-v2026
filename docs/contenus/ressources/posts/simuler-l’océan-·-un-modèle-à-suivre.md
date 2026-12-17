@@ -38,6 +38,6 @@ url_externe: https://youtube.com/playlist?list=PLYMlM3ymkDJGm948FH6Z8GreZrPUQndb
 source: https://youtube.com/playlist?list=PLYMlM3ymkDJGm948FH6Z8GreZrPUQndbb&si=zaHq7UPLT7-byCUS
 ---
 
-Comment étudier un océan qu’on ne peut observer partout à la fois ? Les scientifiques construisent des modèles numériques pour explorer ce qui s’y passe. En cinq épisodes, la série montre comment ces modèles sont construits, ce qu’ils permettent de comprendre, par exemple sur le rôle du plancton, et comment les équipes tiennent compte de leurs incertitudes.
+Comment étudier un océan qu’on ne peut observer partout à la fois ? Les scientifiques construisent des modèles numériques pour explorer ce qui s’y passe. En cinq épisodes, la série montre comment ces modèles sont construits, ce qu’ils permettent de comprendre, par exemple sur le rôle du plancton, et comment les équipes tiennent compte de leurs incertitudes.![](/assets/images/surpeche.png)
 
 Une coproduction d’Inria et de L’Esprit Sorcier TV, réalisée dans le cadre du programme prioritaire de recherche Océan et Climat, avec le soutien de France 2030 et de l’ANR.
