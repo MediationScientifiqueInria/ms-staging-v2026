@@ -1,8 +1,10 @@
 ---
 title: Archétypes, dix portraits de femmes scientifiques
-cover_image: /assets/images/Archetypes/Capture d’écran 2025-09-10 161559.png
+cover_image: /assets/images/Archetypes/VIGNETTE ARCHETYPES.png
+image_fit: ''
 featured: true
 date: 2026-12-17
+date_sujet: ''
 langue: fr
 auteur: Inria - Médiation Scientifique
 auteur_autre: ''
@@ -19,6 +21,7 @@ domaines:
   - Médecine & Sciences du vivant
   - Culture & Société
   - Algorithmes
+cible_principale: ''
 cibles:
   - Grand public
   - Scolaires / Étudiants
@@ -26,6 +29,8 @@ cibles:
   - Scientifiques
   - Collectivités / Associations
 territoire: []
+url_externe: ''
+sources_externes: []
 ---
 
 Quels noms vous viennent en tête quand vous pensez aux personnes qui ont marqué l’histoire des sciences ? 
