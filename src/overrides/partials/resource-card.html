@@ -1,6 +1,9 @@
 {% from "partials/text.html" import truncate %}
 {% set resource_date = post.meta.date_maj or post.meta.date or post.config.date.created %}
 {% set resource_author = post.meta.auteur_autre | default("", true) | trim or post.meta.auteur %}
+{% set secondary_targets = post.meta.cibles | default([], true) %}
+{% set primary_target = post.meta.cible_principale | default(secondary_targets | first, true) %}
+{% set filter_targets = ([primary_target] if primary_target else []) + (secondary_targets | reject("equalto", primary_target) | list) %}
 {% set resource_search = [
   post.title,
   post.meta.description,
@@ -10,7 +13,7 @@
   post.meta.source,
   post.meta.tags | default([], true) | join(" "),
   post.meta.support | default([], true) | join(" "),
-  post.meta.cibles | default([], true) | join(" "),
+  filter_targets | join(" "),
   post.meta.domaines | default([], true) | join(" "),
   post.meta.thematiques | default([], true) | join(" "),
   post.meta.territoire | default([], true) | join(" ")
@@ -23,7 +26,7 @@
   data-search="{{ resource_search | striptags | e }}"
   data-tags="{{ post.meta.tags | default([], true) | join('||') | e }}"
   data-support="{{ post.meta.support | default([], true) | join('||') | e }}"
-  data-cibles="{{ post.meta.cibles | default([], true) | join('||') | e }}"
+  data-cibles="{{ filter_targets | join('||') | e }}"
   data-domaines="{{ post.meta.domaines | default([], true) | join('||') | e }}"
 >
   {% set fallback = namespace(excerpt = post.meta.description | default(post.meta.card_excerpt, true) | trim) %}
@@ -93,16 +96,16 @@
     {% endif %}
 
     <dl class="content-card__details">
-      {% if post.meta.cibles %}
+      {% if primary_target %}
         <div>
           <dt>Public</dt>
-          <dd>{{ post.meta.cibles[:2] | join(", ") }}</dd>
+          <dd>{{ primary_target }}</dd>
         </div>
       {% endif %}
       {% if source or author %}
         <div>
           <dt>Source</dt>
-          <dd>{{ source or author }}</dd>
+          <dd class="content-card__source" title="{{ source or author }}">{{ source or author }}</dd>
         </div>
       {% endif %}
     </dl>

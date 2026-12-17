@@ -2,7 +2,7 @@
 <article class="content-card">
   {% set image = item.image or "assets/images/1007721 (1).png" %}
 
-  <a class="content-card__image" href="{{ item.url | url }}">
+  <a class="content-card__image{% if item.image_fit == 'contain' %} content-card__image--contain{% endif %}" href="{{ item.url | url }}">
     <img src="{{ image | url }}" alt="">
     <span class="content-card__type-badge">
       {% if item.content_type == "evenements" %}Évènement{% else %}Actualité{% endif %}
@@ -31,6 +31,12 @@
         <div>
           <dt>Date</dt>
           <dd>{{ item.date }}</dd>
+        </div>
+      {% endif %}
+      {% if item.cible_principale %}
+        <div>
+          <dt>Public</dt>
+          <dd>{{ item.cible_principale }}</dd>
         </div>
       {% endif %}
       {% if item.themes %}

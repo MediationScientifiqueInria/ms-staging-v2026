@@ -1,7 +1,7 @@
 {% from "partials/text.html" import truncate %}
 <article class="content-card">
   {% set target_url = resource.url %}
-  <a class="content-card__image" href="{{ target_url | url }}">
+  <a class="content-card__image{% if resource.image_fit == 'contain' %} content-card__image--contain{% endif %}" href="{{ target_url | url }}">
     <img src="{{ resource.image | url }}" alt="">
     <span class="content-card__type-badge">Ressource</span>
   </a>
@@ -35,16 +35,16 @@
           <dd>{{ resource.themes[:2] | join(", ") }}</dd>
         </div>
       {% endif %}
-      {% if resource.cibles %}
+      {% if resource.cible_principale %}
         <div>
           <dt>Public</dt>
-          <dd>{{ resource.cibles[:2] | join(", ") }}</dd>
+          <dd>{{ resource.cible_principale }}</dd>
         </div>
       {% endif %}
       {% if resource.source %}
         <div>
           <dt>Source</dt>
-          <dd>{{ resource.source }}</dd>
+          <dd class="content-card__source" title="{{ resource.source }}">{{ resource.source }}</dd>
         </div>
       {% endif %}
     </dl>

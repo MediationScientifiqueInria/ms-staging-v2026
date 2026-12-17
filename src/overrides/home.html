@@ -50,7 +50,7 @@
             {% for main_post in home_featured_items %}
               <article class="home-featured__main">
                 {% if main_post.image %}
-                  <a class="home-featured__main-image" href="{{ main_post.url | url }}">
+                  <a class="home-featured__main-image{% if main_post.image_fit == 'contain' %} home-featured__main-image--contain{% endif %}" href="{{ main_post.url | url }}">
                     <img src="{{ main_post.image | url }}" alt="">
                   </a>
                 {% endif %}
@@ -75,6 +75,9 @@
                     {% endif %}
                     {% if main_post.auteur %}
                       <span>{{ main_post.auteur }}</span>
+                    {% endif %}
+                    {% if main_post.cible_principale %}
+                      <span>Public : {{ main_post.cible_principale }}</span>
                     {% endif %}
                     <a class="site-button home-featured__action" href="{{ main_post.url | url }}">
                       Consulter
@@ -104,7 +107,7 @@
             {% for item in featured_actualites[:4] %}
                 <article class="home-featured__item">
                   {% if item.image %}
-                    <a class="home-featured__item-image" href="{{ item.url | url }}">
+                    <a class="home-featured__item-image{% if item.image_fit == 'contain' %} home-featured__item-image--contain{% endif %}" href="{{ item.url | url }}">
                       <img src="{{ item.image | url }}" alt="">
                       <span class="content-card__type-badge">
                         {% if item.content_type == "evenements" %}Évènement{% else %}Actualité{% endif %}
@@ -131,6 +134,9 @@
                       {% endif %}
                       {% if item.auteur %}
                         <span>{{ item.auteur }}</span>
+                      {% endif %}
+                      {% if item.cible_principale %}
+                        <span>Public : {{ item.cible_principale }}</span>
                       {% endif %}
                     </footer>
                   </div>
