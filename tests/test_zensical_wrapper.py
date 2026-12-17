@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from datetime import date, datetime
 from pathlib import Path
@@ -14,6 +15,7 @@ if str(ROOT) not in sys.path:
 
 from scripts import zensical  # noqa: E402
 from scripts.build import search_metadata  # noqa: E402
+from scripts.build.home_hero_images import collect_home_hero_images  # noqa: E402
 
 
 class ZensicalWrapperTests(unittest.TestCase):
@@ -75,6 +77,26 @@ class ZensicalWrapperTests(unittest.TestCase):
 
     def test_contact_is_not_exposed_in_search_metadata(self) -> None:
         self.assertNotIn("contact", search_metadata.SEARCHABLE_FIELDS)
+
+    def test_home_hero_collects_supported_centre_images(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repository = Path(directory)
+            images = repository / "docs/assets/images/Centresinria"
+            nested = images / "Sous-dossier"
+            nested.mkdir(parents=True)
+            (images / "Paris.JPG").touch()
+            (nested / "Lyon.webp").touch()
+            (images / "notes.txt").touch()
+
+            collected = collect_home_hero_images(repository)
+
+        self.assertEqual(
+            collected,
+            [
+                "assets/images/Centresinria/Paris.JPG",
+                "assets/images/Centresinria/Sous-dossier/Lyon.webp",
+            ],
+        )
 
 
 if __name__ == "__main__":

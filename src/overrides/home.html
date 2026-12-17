@@ -6,14 +6,11 @@
 
 <!-- Content -->
 {% block content %}
-{% set hero_slide_1 = "assets/images/1007721 (1).png" | url %}
-{% set hero_slide_2 = "assets/images/Centre-Inria-de-Paris_0.jpg" | url %}
-{% set hero_slide_3 = "assets/images/G_centre-inria-universite-lorraine_Facade-3-Inria-0239-438_1080x608.png" | url %}
 <section class="home-hero" data-hero-slideshow>
   <div class="home-hero__slides" aria-hidden="true">
-    <div class="home-hero__slide is-active" style="background-image: url('{{ hero_slide_1 }}')"></div>
-    <div class="home-hero__slide" style="background-image: url('{{ hero_slide_2 }}')"></div>
-    <div class="home-hero__slide" style="background-image: url('{{ hero_slide_3 }}')"></div>
+    {% for hero_image in home_hero_images %}
+      <div class="home-hero__slide{% if loop.first %} is-active{% endif %}" style="background-image: url('{{ hero_image | url }}')"></div>
+    {% endfor %}
   </div>
   <div class="home-hero__content">
     <p class="home-hero__brand">
