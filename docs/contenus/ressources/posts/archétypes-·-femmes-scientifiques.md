@@ -46,4 +46,6 @@ source: https://youtube.com/playlist?list=PLWvGMqXvyJAM55zEe238G188QA3DynxDJ&si=
 
 Qu’est-ce qui donne envie de faire de la recherche ? Et à quoi ressemble ce métier au quotidien ? Dans Archétypes, onze chercheuses d’Inria racontent leur parcours, les questions qui les occupent et leur manière de travailler. Ces entretiens donnent à voir plusieurs façons de devenir scientifique et d’exercer ce métier. Ils peuvent aussi ouvrir une discussion sur l’orientation et la place des femmes dans les sciences du numérique.
 
+Retrouvez les toutes sur [la playlist dédiée](https://youtube.com/playlist?list=PLWvGMqXvyJAM55zEe238G188QA3DynxDJ&si=SxQitgZbfKQOR6Rp).
+
 Série réalisée par Clémence Dellenbach pour le service Inria de médiation scientifique, dans le cadre du projet ANR MédiaNum.
