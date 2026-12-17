@@ -18,6 +18,8 @@ from content_utils import (
 CONTENT_DIRS = (
     "contenus/actualites/posts/",
     "contenus/ressources/posts/",
+    "contenus/evenements/",
+    "docs/posts/",
 )
 ASSET_IMAGE_PREFIXES = ("/assets/images/", "assets/images/")
 
@@ -74,7 +76,21 @@ def _normalize_markdown_images(markdown: str, page_url: str, repository: Path) -
             f"{match.group(3)}"
         )
 
-    return image_pattern.sub(replace, markdown)
+    markdown = image_pattern.sub(replace, markdown)
+
+    html_image_pattern = re.compile(
+        r'(<img\b[^>]*?\bsrc\s*=\s*)(["\'])([^"\']+)(\2)',
+        re.IGNORECASE,
+    )
+
+    def replace_html(match: re.Match) -> str:
+        return (
+            f"{match.group(1)}{match.group(2)}"
+            f"{_normalize_asset_image_url(match.group(3), page_url, repository)}"
+            f"{match.group(4)}"
+        )
+
+    return html_image_pattern.sub(replace_html, markdown)
 
 
 def _promote_first_markdown_image(markdown: str) -> str:

@@ -133,6 +133,12 @@
   margin: 0;
 }
 
+.content-card__source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .content-card__footer {
   display: flex;
   flex-wrap: wrap;
@@ -241,6 +247,28 @@
   color: inherit;
   text-decoration-color: rgba(227, 6, 19, 0.35);
   text-underline-offset: 0.16em;
+}
+
+.content-bottom-meta__list .content-bottom-meta__external-link {
+  color: #27348b;
+  text-decoration-color: rgba(39, 52, 139, 0.45);
+}
+
+.content-bottom-meta__list .content-bottom-meta__contact-link {
+  color: #27348b;
+  text-decoration-color: rgba(39, 52, 139, 0.45);
+}
+
+.content-bottom-meta__external-source {
+  display: block;
+}
+
+.content-bottom-meta__external-source + .content-bottom-meta__external-source {
+  margin-top: 0.4rem;
+}
+
+.content-bottom-meta__external-source > span {
+  display: block;
 }
 
 .content-bottom-meta__list a:hover,

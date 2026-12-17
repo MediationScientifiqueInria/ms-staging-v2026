@@ -5,12 +5,15 @@ import unittest
 from datetime import date, datetime
 from pathlib import Path
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts import zensical  # noqa: E402
+from scripts.build import search_metadata  # noqa: E402
 
 
 class ZensicalWrapperTests(unittest.TestCase):
@@ -33,6 +36,45 @@ class ZensicalWrapperTests(unittest.TestCase):
         self.assertNotIn("hooks", config)
         self.assertIn({"search": {"lang": "fr"}}, config["plugins"])
         self.assertEqual(config["extra"]["partners"], ["Inria"])
+
+    def test_resources_and_actualites_share_editorial_taxonomies(self) -> None:
+        config = yaml.safe_load((ROOT / "docs/admin/config.yml").read_text(encoding="utf-8"))
+        collections = {
+            collection["name"]: collection
+            for collection in config["collections"]
+        }
+        resource_fields = {
+            field["name"]: field
+            for field in collections["ressources"]["fields"]
+        }
+        news_fields = {
+            field["name"]: field
+            for field in collections["actualites"]["fields"]
+        }
+
+        for field_name in (
+            "image_fit",
+            "date_sujet",
+            "langue",
+            "auteur",
+            "auteur_autre",
+            "contact",
+            "referent_scientifique",
+            "thematiques",
+            "domaines",
+            "cible_principale",
+            "cibles",
+            "territoire",
+        ):
+            self.assertEqual(
+                news_fields[field_name],
+                resource_fields[field_name],
+            )
+
+        self.assertEqual(news_fields["territoire"]["widget"], "territory-select")
+
+    def test_contact_is_not_exposed_in_search_metadata(self) -> None:
+        self.assertNotIn("contact", search_metadata.SEARCHABLE_FIELDS)
 
 
 if __name__ == "__main__":

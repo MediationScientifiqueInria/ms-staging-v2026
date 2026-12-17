@@ -16,6 +16,7 @@ from content_utils import (
     as_date as _as_date,
     as_datetime as _as_datetime,
     date_label as _date_label,
+    content_targets as _content_targets,
     first_datetime as _first_datetime,
     git_update_date as _git_update_date,
     image_from_content as _image,
@@ -48,6 +49,7 @@ def _post_from_file(path: Path, section: str, repository: Path) -> dict | None:
     display_date = updated or published
     added = _content_added_datetime(data)
     author = data.get("auteur_autre") or data.get("auteur") or ""
+    primary_target, filter_targets = _content_targets(data)
 
     if published == datetime.min:
         return None
@@ -63,6 +65,7 @@ def _post_from_file(path: Path, section: str, repository: Path) -> dict | None:
         "title": title,
         "url": f"{url_base}/{_slug(title)}/",
         "image": _image(data, body) or DEFAULT_IMAGE,
+        "image_fit": data.get("image_fit") or "cover",
         "excerpt": _excerpt(data, body),
         "date": _date_label(published),
         "date_maj": _date_label(updated) if updated else "",
@@ -70,7 +73,8 @@ def _post_from_file(path: Path, section: str, repository: Path) -> dict | None:
         "themes": [item for item in data.get("thematiques", []) if item],
         "tags": [item for item in data.get("tags", []) if item],
         "support": [item for item in data.get("support", []) if item],
-        "cibles": [item for item in data.get("cibles", []) if item],
+        "cible_principale": primary_target,
+        "cibles": filter_targets,
         "external_url": data.get("url_externe") or "",
         "source": data.get("source") or author,
         "featured": data.get("featured", False) is True,

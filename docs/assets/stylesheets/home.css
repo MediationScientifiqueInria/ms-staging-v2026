@@ -295,6 +295,12 @@
   object-fit: cover;
 }
 
+.home-featured__main-image--contain img,
+.home-featured__item-image--contain img {
+  background: #ffffff;
+  object-fit: contain;
+}
+
 .home-featured__main-image img {
   height: 17rem;
   border-radius: 0;
