@@ -1,7 +1,7 @@
 ---
 title: Archétypes, dix portraits de femmes scientifiques
 cover_image: /assets/images/Archetypes/VIGNETTE ARCHETYPES.png
-image_fit: ''
+image_fit: contain
 featured: true
 date: 2026-12-17
 date_sujet: ''
