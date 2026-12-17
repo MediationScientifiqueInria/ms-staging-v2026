@@ -89,6 +89,11 @@ def _stage_event_pages(config: SimpleNamespace, events: list[dict[str, Any]]) ->
     for source in sorted((ROOT / calendar_events.EVENTS_DIR).glob("*.md")):
         metadata, body = parse_front_matter(source.read_text(encoding="utf-8"))
         metadata["hide"] = list(dict.fromkeys([*metadata.get("hide", []), "navigation", "toc"]))
+        body = content_dates.normalize_markdown_images(
+            body,
+            f"contenus/evenements/{source.stem}/",
+            ROOT,
+        )
         rendered = calendar_events.event_detail_markdown(metadata, body)
         _write_markdown(source.relative_to(ROOT / "docs").as_posix(), metadata, rendered)
 
@@ -221,10 +226,9 @@ def _stage_content_metadata(config: SimpleNamespace, post_slugs: dict[str, str])
             else:
                 metadata.pop("date_maj", None)
             metadata["card_excerpt"] = content_dates.card_excerpt(body)
-            if directory.endswith("ressources/posts"):
-                terms = _search_terms(metadata)
-                if terms:
-                    metadata["search_metadata"] = terms
+            terms = _search_terms(metadata)
+            if terms:
+                metadata["search_metadata"] = terms
             _write_markdown(source.relative_to(ROOT / "docs").as_posix(), metadata, body)
 
     for source in sorted((ROOT / "docs/docs/posts").glob("*.md")):
@@ -233,6 +237,11 @@ def _stage_content_metadata(config: SimpleNamespace, post_slugs: dict[str, str])
         post_slug = post_slugs[source.relative_to(ROOT).as_posix()]
         if post_slug != title_slug:
             metadata["slug"] = post_slug
+        body = content_dates.normalize_markdown_images(
+            body,
+            f"docs/{post_slug}/",
+            ROOT,
+        )
         _write_markdown(source.relative_to(ROOT / "docs").as_posix(), metadata, body)
 
 

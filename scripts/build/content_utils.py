@@ -166,6 +166,20 @@ def as_list(value) -> list:
     return [value]
 
 
+def content_targets(data: dict) -> tuple[str, list[str]]:
+    secondary_targets = [str(item) for item in as_list(data.get("cibles"))]
+    primary_target = str(data.get("cible_principale") or "")
+
+    if not primary_target and secondary_targets:
+        primary_target = secondary_targets[0]
+
+    filter_targets = list(dict.fromkeys([
+        *([primary_target] if primary_target else []),
+        *secondary_targets,
+    ]))
+    return primary_target, filter_targets
+
+
 def slug(value: str) -> str:
     value = value.lower()
     value = re.sub(r"[^\w\s-]", "", value, flags=re.UNICODE)
@@ -178,7 +192,7 @@ def image_from_content(data: dict, body: str, fallback: str = "") -> str:
         return str(data["cover_image"]).removeprefix("/")
 
     match = re.search(r"!\[[^\]]*\]\(((?:[^()]|\([^)]*\))*)\)", body)
-    return match.group(1) if match else fallback
+    return match.group(1).removeprefix("/") if match else fallback
 
 
 def plain_excerpt(body: str, strip_heading_markers: bool = False) -> str:

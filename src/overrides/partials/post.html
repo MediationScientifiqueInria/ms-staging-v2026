@@ -1,6 +1,8 @@
 {% from "partials/text.html" import truncate %}
 
 <article class="content-card">
+  {% set secondary_targets = post.meta.cibles | default([], true) %}
+  {% set primary_target = post.meta.cible_principale | default(secondary_targets | first, true) %}
   {% set image = post.meta.cover_image %}
   {% if not image and "![" in post.post.markdown and "](" in post.post.markdown %}
     {% if post.post.markdown.split is defined %}
@@ -46,7 +48,8 @@
   {% if image[:1] == "/" %}
     {% set image = image[1:] %}
   {% endif %}
-  <a class="content-card__image" href="{{ post.url | url }}">
+  {% set image_fit = post.meta.image_fit | default("cover", true) %}
+  <a class="content-card__image{% if image_fit == 'contain' %} content-card__image--contain{% endif %}" href="{{ post.url | url }}">
     <img src="{{ image | url }}" alt="">
     <span class="content-card__type-badge">Actualité</span>
   </a>
@@ -75,6 +78,12 @@
         <div>
           <dt>Date</dt>
           <dd>{{ post.config.date.created | date }}</dd>
+        </div>
+      {% endif %}
+      {% if primary_target %}
+        <div>
+          <dt>Public</dt>
+          <dd>{{ primary_target }}</dd>
         </div>
       {% endif %}
       {% if post.meta.thematiques %}

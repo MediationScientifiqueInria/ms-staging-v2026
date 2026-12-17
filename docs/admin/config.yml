@@ -185,10 +185,23 @@ collections:
         required: false
         hint: "Lien externe optionnel si le document est consultable ailleurs"
 
-      - label: Source externe
-        name: source
-        widget: string
+      - label: URL externes supplémentaires
+        label_singular: URL externes supplémentaires
+        name: sources_externes
+        widget: list
         required: false
+        collapsed: true
+        minimize_collapsed: true
+        summary: "{{fields.nom}} — {{fields.url}}"
+        fields:
+          - label: Nom de la source
+            name: nom
+            widget: string
+            required: false
+          - label: URL
+            name: url
+            widget: string
+            required: true
 
   # ─── RESSOURCES ───────────────────────────────────────────────────────────
   - name: ressources
@@ -361,7 +374,19 @@ collections:
           - Données
         hint: "Thèmes grand public issus de la classification Interstices"
 
-      - label: Cibles
+      - label: Cible principale
+        name: cible_principale
+        widget: select
+        required: false
+        options:
+          - Grand public
+          - Scolaires / Étudiants
+          - Communauté éducative
+          - Scientifiques
+          - Collectivités / Associations
+        hint: "Public affiché sur les cartes"
+
+      - label: Cibles secondaires
         name: cibles
         widget: select
         multiple: true
@@ -372,11 +397,11 @@ collections:
           - Communauté éducative
           - Scientifiques
           - Collectivités / Associations
-        hint: "Sélectionner un ou plusieurs publics visés"
+        hint: "Publics supplémentaires utilisés pour la recherche et les filtres, sans être affichés sur les cartes"
 
       - label: Centre / Territoire
         name: territoire
-        widget: select
+        widget: territory-select
         multiple: true
         required: false
         options:
@@ -456,11 +481,23 @@ collections:
         required: false
         hint: "Lien externe optionnel si la ressource est consultable ailleurs"
 
-      - label: Source externe
-        name: source
-        widget: string
+      - label: URL externes supplémentaires
+        label_singular: URL externes supplémentaires
+        name: sources_externes
+        widget: list
         required: false
-        hint: "Nom du site, organisme ou producteur affiche sur la carte"
+        collapsed: true
+        minimize_collapsed: true
+        summary: "{{fields.nom}} — {{fields.url}}"
+        fields:
+          - label: Nom de la source
+            name: nom
+            widget: string
+            required: false
+          - label: URL
+            name: url
+            widget: string
+            required: true
 
   # ─── ACTUALITÉS ───────────────────────────────────────────────────────────
   - name: actualites
@@ -483,6 +520,18 @@ collections:
         widget: image
         required: false
 
+      - label: Ajustement de l'image
+        name: image_fit
+        widget: select
+        required: false
+        default: cover
+        options:
+          - label: Remplir le cadre
+            value: cover
+          - label: Afficher l'image entière
+            value: contain
+        hint: "Utiliser “Afficher l'image entière” pour les affiches, BD, logos, captures ou couvertures qui ne doivent pas être recadrés."
+
       - label: Contenu
         name: body
         widget: markdown
@@ -504,6 +553,15 @@ collections:
         time_format: false
         default: "{{now}}"
 
+      - label: Date du sujet
+        name: date_sujet
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: DD/MM/YYYY
+        time_format: false
+        required: false
+        hint: "Date à laquelle le sujet, l’activité ou la ressource se rapporte"
+
       - label: Langue
         name: langue
         widget: select
@@ -512,6 +570,8 @@ collections:
             value: fr
           - label: Anglais
             value: en
+          - label: Bilingue (FR/EN)
+            value: fr-en
         default: fr
 
       - label: Auteur / Producteur
@@ -522,16 +582,20 @@ collections:
         options:
           - Inria - Médiation Scientifique
           - Co-production Inria
+          - Autre
+        hint: "Sélectionner la nature de la production"
 
       - label: Autre auteur / producteur
         name: auteur_autre
         widget: string
         required: false
+        hint: "À remplir si l'auteur ou le producteur n'est pas dans la liste"
 
       - label: Contact pour précision
         name: contact
         widget: string
         required: false
+        hint: "Email ou nom de la personne à contacter"
 
       - label: Référent scientifique
         name: referent_scientifique
@@ -588,7 +652,19 @@ collections:
           - Données
         hint: "Thèmes grand public issus de la classification Interstices"
 
-      - label: Cibles
+      - label: Cible principale
+        name: cible_principale
+        widget: select
+        required: false
+        options:
+          - Grand public
+          - Scolaires / Étudiants
+          - Communauté éducative
+          - Scientifiques
+          - Collectivités / Associations
+        hint: "Public affiché sur les cartes"
+
+      - label: Cibles secondaires
         name: cibles
         widget: select
         multiple: true
@@ -599,11 +675,61 @@ collections:
           - Communauté éducative
           - Scientifiques
           - Collectivités / Associations
+        hint: "Publics supplémentaires utilisés pour la recherche et les filtres, sans être affichés sur les cartes"
 
       - label: Centre / Territoire
         name: territoire
+        widget: territory-select
+        multiple: true
+        required: false
+        options:
+          - label: Centre Inria de l’Université de Bordeaux
+            value: Centre Inria de l’Université de Bordeaux
+          - label: Centre Inria de l’Université Grenoble Alpes
+            value: Centre Inria de l’Université Grenoble Alpes
+          - label: Centre Inria de l’Université de Lille
+            value: Centre Inria de l’Université de Lille
+          - label: Centre Inria de l’Université de Lorraine — Nancy
+            value: Centre Inria de l’Université de Lorraine
+          - label: Centre Inria de l’Université de Rennes
+            value: Centre Inria de l’Université de Rennes
+          - label: Centre Inria d’Université Côte d’Azur — Sophia Antipolis, Nice
+            value: Centre Inria d’Université Côte d’Azur
+          - label: Centre Inria de Lyon
+            value: Centre Inria de Lyon
+          - label: Centre Inria de Paris
+            value: Centre Inria de Paris
+          - label: Centre Inria de Saclay
+            value: Centre Inria de Saclay
+          - label: Inria Chile — Chili
+            value: Inria Chile
+          - label: Siège Inria — Rocquencourt
+            value: Siège Inria (Rocquencourt)
+        hint: "Sélectionner un ou plusieurs centres ; les villes associées sont indiquées pour faciliter la recherche"
+
+      - label: URL externe
+        name: url_externe
+        widget: string
+        required: false
+        hint: "Lien externe optionnel associé à l’actualité"
+
+      - label: URL externes supplémentaires
+        label_singular: URL externes supplémentaires
+        name: sources_externes
         widget: list
         required: false
+        collapsed: true
+        minimize_collapsed: true
+        summary: "{{fields.nom}} — {{fields.url}}"
+        fields:
+          - label: Nom de la source
+            name: nom
+            widget: string
+            required: false
+          - label: URL
+            name: url
+            widget: string
+            required: true
 
   # ─── ÉVÈNEMENTS ─────────────────────────────────────────────────────────
   - name: calendrier

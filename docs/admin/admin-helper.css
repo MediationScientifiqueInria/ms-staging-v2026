@@ -1,0 +1,41 @@
+.territory-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1rem;
+  margin-top: 0.25rem;
+}
+
+.territory-checkboxes__option {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+.territory-checkboxes__option--all {
+  grid-column: 1 / -1;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  font-weight: 700;
+}
+
+.territory-checkboxes__option input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.12rem 0 0;
+  accent-color: #27348b;
+}
+
+.territory-checkboxes__option span {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+@media (max-width: 48rem) {
+  .territory-checkboxes {
+    grid-template-columns: 1fr;
+  }
+}

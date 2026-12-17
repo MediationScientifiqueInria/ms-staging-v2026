@@ -39,19 +39,6 @@
                 <dd>{{ page.meta.date_maj | date }}</dd>
               </div>
             {% endif %}
-            {% set themes = [] %}
-            {% if page.meta.domaines %}
-              {% set themes = themes + page.meta.domaines %}
-            {% endif %}
-            {% if page.meta.thematiques %}
-              {% set themes = themes + page.meta.thematiques %}
-            {% endif %}
-            {% if themes %}
-              <div>
-                <dt>Thème{% if themes | length > 1 %}s{% endif %}</dt>
-                <dd>{{ themes | join(", ") }}</dd>
-              </div>
-            {% endif %}
             {% if page.categories %}
               <div>
                 <dt>Catégories</dt>
@@ -62,22 +49,22 @@
                 </dd>
               </div>
             {% endif %}
-            {% if page.meta.cibles %}
+            {% set secondary_targets = page.meta.cibles | default([], true) %}
+            {% set primary_target = page.meta.cible_principale | default(secondary_targets | first, true) %}
+            {% if primary_target %}
               <div>
                 <dt>Public</dt>
-                <dd>{{ page.meta.cibles | join(", ") }}</dd>
-              </div>
-            {% endif %}
-            {% if page.meta.support %}
-              <div>
-                <dt>Support</dt>
-                <dd>{{ page.meta.support | join(", ") }}</dd>
+                <dd>{{ primary_target }}</dd>
               </div>
             {% endif %}
             {% if page.meta.contact %}
               <div>
                 <dt>Contact</dt>
-                <dd>{{ page.meta.contact }}</dd>
+                <dd>
+                  <a class="content-bottom-meta__contact-link" href="{{ 'contact/' | url }}">
+                    Pour plus d’informations
+                  </a>
+                </dd>
               </div>
             {% endif %}
             {% if page.meta.referent_scientifique %}
@@ -86,18 +73,36 @@
                 <dd>{{ page.meta.referent_scientifique }}</dd>
               </div>
             {% endif %}
+            {% set source = page.meta.source | default("", true) | trim %}
             {% set external_url = page.meta.url_externe | default("", true) | trim %}
-            {% if page.meta.source or external_url %}
+            {% set source_is_url = source[:7] == "http://" or source[:8] == "https://" %}
+            {% set source_url = external_url or (source if source_is_url else "") %}
+            {% set additional_sources = page.meta.sources_externes | default([], true) %}
+            {% if source or source_url or additional_sources %}
               <div>
-                <dt>Source externe</dt>
+                <dt>Source{% if additional_sources %}s{% endif %} externe{% if additional_sources %}s{% endif %}</dt>
                 <dd>
-                  {% if external_url %}
-                    <a href="{{ external_url }}" target="_blank" rel="noopener">
-                      {{ page.meta.source | default("Lien externe", true) }}
-                    </a>
-                  {% else %}
-                    {{ page.meta.source }}
+                  {% if source or source_url %}
+                    <span class="content-bottom-meta__external-source">
+                      {% if source and not source_is_url %}<span>{{ source }}</span>{% endif %}
+                      {% if source_url %}
+                        <a class="content-bottom-meta__external-link" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">
+                          {{ source_url }}
+                        </a>
+                      {% endif %}
+                    </span>
                   {% endif %}
+                  {% for external_source in additional_sources %}
+                    {% set additional_url = external_source.url | default("", true) | trim %}
+                    {% if additional_url %}
+                      <span class="content-bottom-meta__external-source">
+                        {% if external_source.nom %}<span>{{ external_source.nom }}</span>{% endif %}
+                        <a class="content-bottom-meta__external-link" href="{{ additional_url }}" target="_blank" rel="noopener noreferrer">
+                          {{ additional_url }}
+                        </a>
+                      </span>
+                    {% endif %}
+                  {% endfor %}
                 </dd>
               </div>
             {% endif %}

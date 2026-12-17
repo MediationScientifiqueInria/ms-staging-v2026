@@ -7,13 +7,13 @@ import yaml
 SEARCHABLE_FIELDS = (
     "thematiques",
     "domaines",
+    "cible_principale",
     "cibles",
     "territoire",
     "support",
     "langue",
     "auteur",
     "auteur_autre",
-    "contact",
     "referent_scientifique",
     "source",
     "date_sujet",
@@ -63,7 +63,11 @@ def on_config(config):
 
 
 def on_page_content(html, page, **kwargs):
-    if not page.file.src_uri.startswith("contenus/ressources/posts/"):
+    searchable_directories = (
+        "contenus/actualites/posts/",
+        "contenus/ressources/posts/",
+    )
+    if not page.file.src_uri.startswith(searchable_directories):
         return html
 
     values = []
