@@ -1,8 +1,10 @@
 ---
 title: Simuler l’océan, des courants aux modèles
 cover_image: /assets/images/Oceanetclimat/plancton.png
+image_fit: contain
 featured: true
 date: 2026-12-17
+date_sujet: ''
 langue: fr
 auteur: Inria - Médiation Scientifique
 auteur_autre: ''
@@ -14,6 +16,7 @@ domaines:
   - Environnement et climat
   - Environnement & Planète
   - Modélisation & Simulation
+cible_principale: ''
 cibles:
   - Grand public
   - Scolaires / Étudiants
@@ -21,6 +24,8 @@ cibles:
   - Scientifiques
   - Collectivités / Associations
 territoire: []
+url_externe: ''
+sources_externes: []
 ---
 
 Comment étudier des courants qui traversent des bassins entiers et évoluent sur des décennies ? 
