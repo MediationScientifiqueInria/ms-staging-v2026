@@ -1,6 +1,6 @@
 ---
 title: Archétypes · Femmes scientifiques
-cover_image: ''
+cover_image: /assets/images/contenus/vignette-ep1-maeva.jpg
 image_fit: cover
 featured: false
 date: 2026-12-17
