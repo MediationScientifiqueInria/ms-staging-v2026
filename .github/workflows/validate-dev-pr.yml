@@ -1,0 +1,53 @@
+name: Validate dev pull request
+
+on:
+  pull_request:
+    branches:
+      - dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-dev-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Tests and strict build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Configure CMS for the pull request branch
+        env:
+          CMS_REPOSITORY: ${{ github.repository }}
+          CMS_BRANCH: ${{ github.head_ref }}
+        run: |
+          sed -i -E "s|^  repo:.*$|  repo: ${CMS_REPOSITORY}|" docs/admin/config.yml
+          sed -i -E "s|^  branch:.*$|  branch: ${CMS_BRANCH}|" docs/admin/config.yml
+
+      - name: Normalize content dates
+        run: python scripts/build/normalize_content_dates.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Build Zensical site
+        env:
+          MKDOCS_NO_INDEX: "true"
+        run: python scripts/zensical.py build --strict
