@@ -1,6 +1,6 @@
 ---
 title: Peut-on commander un ordinateur par la pensée ?
-cover_image: ''
+cover_image: /assets/images/cerveau.jpg
 image_fit: cover
 featured: true
 date: 2026-12-30
