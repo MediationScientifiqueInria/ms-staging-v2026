@@ -18,6 +18,7 @@ cible_principale: Grand public
 cibles:
   - Scolaires / Étudiants
   - Communauté éducative
+  - Grand public
 territoire:
   - Centre Inria de l’Université de Bordeaux
   - Siège Inria (Rocquencourt)
