@@ -1,5 +1,5 @@
 ---
-title: CTRL bulles, EMBER
+title: CTRL-Bulles, EMBER
 cover_image: /assets/images/Ember final.jpg
 image_fit: cover
 featured: true
