@@ -1,5 +1,5 @@
 ---
-title: CTRL-Bulles - GammaO
+title: CTRL-Bulles, GammaO
 cover_image: /assets/images/BD GammaO format WEB.jpg
 image_fit: cover
 featured: false
@@ -35,4 +35,4 @@ Un **maillage** découpe l’espace en petits éléments sur lesquels un ordinat
 Tracez la même courbe en S sur deux feuilles. Sur la première, placez huit points régulièrement espacés le long de la courbe. Sur la seconde, rapprochez les points là où elle tourne le plus. Reliez les points à la règle, puis comparez les deux tracés à la courbe d’origine. Où le rapprochement des points améliore-t-il le résultat ? Cette activité en 2D illustre l’idée de concentrer les calculs là où ils apportent le plus de précision.
 
 **Pour aller plus loin**
-Une [publication Inria sur le maillage adapté et l’atténuation du bang sonique](https://www-sop.inria.fr/tropics/papers/MAD07a.html?utm_source=chatgpt.com), en anglais.
+Une [publication Inria sur le maillage adapté et l’atténuation du bang sonique](https://www-sop.inria.fr/tropics/papers/MAD07a.html?utm_source=chatgpt.com), en anglais.![](/assets/images/BD%20GammaO%20format%20WEB.jpg)
